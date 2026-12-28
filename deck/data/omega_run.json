@@ -1,0 +1,861 @@
+{
+ "demoSeqId": "SYN-DEMO-ORF1",
+ "demoSeqLen": 476,
+ "demoSeqHash": "b50cd1e54468a139e907d2ab58245a497a13652a5834500e8c3bf155604c0fc5",
+ "demoGc": 38.7,
+ "demoHomo": 4,
+ "flaggedSeqId": "SYN-DEMO-FLAGGED-QA",
+ "flaggedLen": 622,
+ "flaggedHash": "71d04cfc245c82771c9adc21ee80e636e1ddb838900b0d757ec9ee419da9cf73",
+ "flaggedGc": 37,
+ "flaggedHomo": 6,
+ "seqHead": "ATATATACACACATATATACACACATATATACACACATATATACACACACATATATACACACATATATACACACACATATATATGGCTTCTGGCCATGAACTTAACCAGGTTCGTATGAC",
+ "orfs": [
+  {
+   "id": "ORF-1",
+   "strand": "-",
+   "frame": 3,
+   "start": 222,
+   "end": 426,
+   "ntLength": 204,
+   "aaLength": 67,
+   "gcPercent": 36.3,
+   "proteinPreview": "MCVYMCVYMCVYMC"
+  },
+  {
+   "id": "ORF-2",
+   "strand": "+",
+   "frame": 2,
+   "start": 82,
+   "end": 226,
+   "ntLength": 144,
+   "aaLength": 47,
+   "gcPercent": 52.8,
+   "proteinPreview": "MASGHELNQVRMTL"
+  },
+  {
+   "id": "ORF-3",
+   "strand": "-",
+   "frame": 1,
+   "start": 191,
+   "end": 320,
+   "ntLength": 129,
+   "aaLength": 42,
+   "gcPercent": 31,
+   "proteinPreview": "MCVYMCVYICVYIC"
+  },
+  {
+   "id": "ORF-4",
+   "strand": "-",
+   "frame": 2,
+   "start": 343,
+   "end": 466,
+   "ntLength": 123,
+   "aaLength": 40,
+   "gcPercent": 37.4,
+   "proteinPreview": "MCVYICVYICVCIY"
+  }
+ ],
+ "protein": "MCVYMCVYMCVYMCSGHEAPPLDGVVLRAKRHQGHHVCIYVCVYMCVYMCVYICVYICVY",
+ "proteinLen": 67,
+ "structure": {
+  "orfId": "ORF-1",
+  "method": "OMEGA-STRUCT-SIM v4.2 (deterministic mock engine)",
+  "meanPlddt": 77.9,
+  "residuePlddt": [
+   80.2,
+   91,
+   83.2,
+   88.6,
+   91,
+   91.6,
+   92.1,
+   84.9,
+   77.4,
+   82.2,
+   90.7,
+   84.2,
+   81.5,
+   81.5,
+   80.5,
+   92,
+   85.2,
+   88.9,
+   78.5,
+   71.6,
+   76.3,
+   75.1,
+   63.4,
+   58,
+   58,
+   58,
+   59.6,
+   58.3,
+   67.1,
+   71,
+   68.9,
+   74,
+   86.7,
+   85,
+   82.7,
+   91.2,
+   89.1,
+   88.6,
+   84.9,
+   89.3,
+   82.5,
+   78.3,
+   81.1,
+   81.7,
+   76.5,
+   78.8,
+   83,
+   81.2,
+   88.2,
+   84.2,
+   84,
+   85.9,
+   73,
+   77.9,
+   77.4,
+   67.8,
+   70.4,
+   58,
+   58,
+   67.2,
+   63.3,
+   58,
+   64.5,
+   75.8,
+   77.4,
+   83.4,
+   81.6
+  ],
+  "secondaryProfile": "HHHHHHCCCCCCCCCCCCCCCCCCCCHHHHHHHHHHHHHHHHEEEEEEEEEEEEEEEEECCCCHHHH",
+  "caveat": "Computational hypothesis only — NOT experimental structural evidence. pLDDT values are simulated confidence estimates."
+ },
+ "targets": [
+  {
+   "id": "TGT-01",
+   "name": "Translation-initiation interface (simulated host node)",
+   "causalScore": 0.87,
+   "interventionRank": 1,
+   "uncertainty": 0.14,
+   "rationale": "High causal centrality in the simulated host–pathogen interaction graph; intervening here propagates to 3 downstream nodes. Hypothesis only — requires experimental validation."
+  },
+  {
+   "id": "TGT-02",
+   "name": "Protease-like processing node (simulated viral factor)",
+   "causalScore": 0.76,
+   "interventionRank": 2,
+   "uncertainty": 0.23,
+   "rationale": "Protein composition bias matches a processing-enzyme profile in the mock classifier; strong predicted intervention effect with moderate uncertainty."
+  },
+  {
+   "id": "TGT-03",
+   "name": "Replication-complex scaffold interface (simulated)",
+   "causalScore": 0.74,
+   "interventionRank": 3,
+   "uncertainty": 0.3,
+   "rationale": "Graph betweenness is high in the TwinCell-inspired causal graph; druggability prior is favourable in simulation."
+  },
+  {
+   "id": "TGT-04",
+   "name": "Host entry-factor modulation node (simulated)",
+   "causalScore": 0.63,
+   "interventionRank": 4,
+   "uncertainty": 0.38,
+   "rationale": "Host-directed intervention with lower resistance-escape prior in the mock model; causal score driven by pathway enrichment."
+  },
+  {
+   "id": "TGT-05",
+   "name": "Immune-signaling evasion node (simulated)",
+   "causalScore": 0.43,
+   "interventionRank": 5,
+   "uncertainty": 0.63,
+   "rationale": "Flagged for causal review: effect direction is uncertain (uncertainty 0.61). Included for transparent triage, deprioritised by the ranker."
+  }
+ ],
+ "candidates": [
+  {
+   "id": "cand-1",
+   "label": "OMG-CA-01",
+   "smiles": "Cn1cnc2c1c(=O)n(CC)c(=O)n2C",
+   "targetId": "TGT-01",
+   "scaffold": "xanthine core",
+   "mw": 202.78,
+   "logp": 0.36,
+   "qed": 0.64,
+   "saScore": 2.1,
+   "novelty": 0.72,
+   "validity": true,
+   "constraintAdherence": 0.93,
+   "atomCount": 15,
+   "ringCount": 2,
+   "belief": 0.74,
+   "adjustedScore": 0.676,
+   "rank": 1,
+   "status": "pose-scored",
+   "dockConsensus": -8.1,
+   "posePass": true
+  },
+  {
+   "id": "cand-3",
+   "label": "OMG-CA-03",
+   "smiles": "CC(=O)Nc1ccc(O)cc1",
+   "targetId": "TGT-01",
+   "scaffold": "acetanilide phenol",
+   "mw": 151.16,
+   "logp": 0.84,
+   "qed": 0.62,
+   "saScore": 3.4,
+   "novelty": 0.77,
+   "validity": true,
+   "constraintAdherence": 0.86,
+   "atomCount": 11,
+   "ringCount": 1,
+   "belief": 0.59,
+   "adjustedScore": 0.609,
+   "rank": 2,
+   "status": "pose-scored",
+   "dockConsensus": -8.7,
+   "posePass": true
+  },
+  {
+   "id": "cand-4",
+   "label": "OMG-CA-04",
+   "smiles": "CCC(C)Cc1ccc(C(C)C(=O)O)cc1",
+   "targetId": "TGT-01",
+   "scaffold": "aryl-propionate",
+   "mw": 193.16,
+   "logp": 3.15,
+   "qed": 0.64,
+   "saScore": 2.2,
+   "novelty": 0.65,
+   "validity": true,
+   "constraintAdherence": 0.87,
+   "atomCount": 16,
+   "ringCount": 1,
+   "belief": 0.57,
+   "adjustedScore": 0.578,
+   "rank": 3,
+   "status": "pose-scored",
+   "dockConsensus": -8.9,
+   "posePass": true
+  },
+  {
+   "id": "cand-2",
+   "label": "OMG-CA-02",
+   "smiles": "CC(=O)Oc1ccccc1C(=O)NC",
+   "targetId": "TGT-01",
+   "scaffold": "salicylate ester",
+   "mw": 179.73,
+   "logp": 1.29,
+   "qed": 0.66,
+   "saScore": 4.2,
+   "novelty": 0.84,
+   "validity": true,
+   "constraintAdherence": 0.89,
+   "atomCount": 14,
+   "ringCount": 1,
+   "belief": 0.66,
+   "adjustedScore": 0.57,
+   "rank": 4,
+   "status": "pose-scored",
+   "dockConsensus": -9.8,
+   "posePass": true
+  },
+  {
+   "id": "cand-5",
+   "label": "OMG-CA-05",
+   "smiles": "CCn1cnc2c1c(=O)[nH]c(=O)n2C",
+   "targetId": "TGT-01",
+   "scaffold": "xanthine methyl variant",
+   "mw": 188.99,
+   "logp": -0.8,
+   "qed": 0.44,
+   "saScore": 3.6,
+   "novelty": 0.44,
+   "validity": true,
+   "constraintAdherence": 0.95,
+   "atomCount": 14,
+   "ringCount": 2,
+   "belief": 0.51,
+   "adjustedScore": 0.498,
+   "rank": 5,
+   "status": "rejected-pose",
+   "dockConsensus": -8.7,
+   "posePass": false
+  }
+ ],
+ "poses": [
+  {
+   "candidateId": "cand-2",
+   "poseId": "OMG-CA-02-POSE-1",
+   "vinaKcal": -9.5,
+   "autodockKcal": -10.1,
+   "diffdockScore": 0.84,
+   "consensusKcal": -9.8,
+   "rmsdSpread": 1.9,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-2",
+   "poseId": "OMG-CA-02-POSE-2",
+   "vinaKcal": -7.9,
+   "autodockKcal": -7.3,
+   "diffdockScore": 0.89,
+   "consensusKcal": -7.6,
+   "rmsdSpread": 1.1,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-1",
+   "poseId": "OMG-CA-01-POSE-1",
+   "vinaKcal": -8.3,
+   "autodockKcal": -8,
+   "diffdockScore": 0.82,
+   "consensusKcal": -8.1,
+   "rmsdSpread": 0.7,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-1",
+   "poseId": "OMG-CA-01-POSE-2",
+   "vinaKcal": -6.9,
+   "autodockKcal": -7.5,
+   "diffdockScore": 0.88,
+   "consensusKcal": -7.2,
+   "rmsdSpread": 0.9,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-3",
+   "poseId": "OMG-CA-03-POSE-1",
+   "vinaKcal": -8.5,
+   "autodockKcal": -8.8,
+   "diffdockScore": 0.91,
+   "consensusKcal": -8.6,
+   "rmsdSpread": 2,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-3",
+   "poseId": "OMG-CA-03-POSE-2",
+   "vinaKcal": -8.7,
+   "autodockKcal": -8.8,
+   "diffdockScore": 0.92,
+   "consensusKcal": -8.7,
+   "rmsdSpread": 1,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-4",
+   "poseId": "OMG-CA-04-POSE-1",
+   "vinaKcal": -8.5,
+   "autodockKcal": -8,
+   "diffdockScore": 0.66,
+   "consensusKcal": -8.2,
+   "rmsdSpread": 0.6,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-4",
+   "poseId": "OMG-CA-04-POSE-2",
+   "vinaKcal": -8.7,
+   "autodockKcal": -9.1,
+   "diffdockScore": 0.75,
+   "consensusKcal": -8.9,
+   "rmsdSpread": 0.9,
+   "checks": {
+    "clashes": true,
+    "bondLengths": true,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": true
+  },
+  {
+   "candidateId": "cand-5",
+   "poseId": "OMG-CA-05-POSE-1",
+   "vinaKcal": -9,
+   "autodockKcal": -8.4,
+   "diffdockScore": 0.64,
+   "consensusKcal": -8.7,
+   "rmsdSpread": 2,
+   "checks": {
+    "clashes": false,
+    "bondLengths": false,
+    "ringStrain": true,
+    "stereochemistry": true
+   },
+   "pass": false
+  },
+  {
+   "candidateId": "cand-5",
+   "poseId": "OMG-CA-05-POSE-2",
+   "vinaKcal": -7.8,
+   "autodockKcal": -8.3,
+   "diffdockScore": 0.66,
+   "consensusKcal": -8,
+   "rmsdSpread": 0.5,
+   "checks": {
+    "clashes": false,
+    "bondLengths": false,
+    "ringStrain": false,
+    "stereochemistry": true
+   },
+   "pass": false
+  }
+ ],
+ "protocol": {
+  "protocolId": "OMG-PROTO-A1B2C3D4",
+  "title": "OMEGA-4 simulation assay protocol — OMG-CA-01",
+  "candidateId": "cand-1",
+  "steps": [
+   {
+    "step": 1,
+    "action": "Aspirate assay buffer from reservoir",
+    "source": "RESERVOIR-A1",
+    "destination": "PLATE-B2",
+    "volumeUl": 120,
+    "labware": "reagent_reservoir_12ml"
+   },
+   {
+    "step": 2,
+    "action": "Dispense compound stock (simulation only)",
+    "source": "TUBE-C1",
+    "destination": "PLATE-B2",
+    "volumeUl": 25,
+    "labware": "opentrons_96_wellplate_300ul_flat"
+   },
+   {
+    "step": 3,
+    "action": "Transfer treated aliquot to assay plate",
+    "source": "PLATE-B2",
+    "destination": "PLATE-D4",
+    "volumeUl": 80,
+    "labware": "opentrons_96_wellplate_300ul_flat"
+   },
+   {
+    "step": 4,
+    "action": "Add detection reagent",
+    "source": "RESERVOIR-A2",
+    "destination": "PLATE-D4",
+    "volumeUl": 40,
+    "labware": "reagent_reservoir_12ml"
+   },
+   {
+    "step": 5,
+    "action": "Move plate to simulation reader position (virtual)",
+    "source": "PLATE-D4",
+    "destination": "READER-SIM",
+    "volumeUl": 0,
+    "labware": "opentrons_96_wellplate_300ul_flat"
+   }
+  ],
+  "deckLayout": [
+   {
+    "slot": "1",
+    "labware": "reagent_reservoir_12ml",
+    "label": "RESERVOIR-A"
+   },
+   {
+    "slot": "2",
+    "labware": "opentrons_96_wellplate_300ul_flat",
+    "label": "PLATE-B"
+   },
+   {
+    "slot": "3",
+    "labware": "tiprack_200ul",
+    "label": "TIPRACK"
+   },
+   {
+    "slot": "4",
+    "labware": "opentrons_96_wellplate_300ul_flat",
+    "label": "PLATE-D"
+   },
+   {
+    "slot": "5",
+    "labware": "tuberack_1.5ml",
+    "label": "TUBE-C"
+   },
+   {
+    "slot": "6",
+    "labware": "trash_bin",
+    "label": "WASTE"
+   }
+  ],
+  "reagents": [
+   "assay buffer (simulated)",
+   "detection reagent (simulated)",
+   "compound stock OMG-CA-01 (virtual)"
+  ],
+  "robotCapabilities": [
+   "liquid_handling_300ul",
+   "plate_transfer_virtual",
+   "deck_camera_simulated"
+  ],
+  "opentronsPreview": "# OMEGA-4 · Opentrons OT-2 DRAFT PREVIEW — SIMULATION ONLY\n# Generated from schema-validated protocol JSON. Never executed on hardware by this prototype.\nfrom opentrons import protocol_api\n\ndef run(protocol: protocol_api.ProtocolContext):\n    protocol.register_labware(\"reagent_reservoir_12ml\", 1)\n    protocol.register_labware(\"opentrons_96_wellplate_300ul_flat\", 2)\n    pipette = protocol.load_instrument(\"p300_single_gen2\", \"left\")\n    # candidate OMG-CA-01 · steps: aspiration / dispense / transfer / detect / read (virtual)",
+  "schemaValid": true
+ },
+ "protocolHash": "7aa747a75177a5829fe1226637a11cb273f59a70a918c6ffc7af4511d724c542",
+ "simChecks": [
+  {
+   "name": "Protocol JSON schema validation",
+   "pass": true,
+   "detail": "Zod ProtocolSchema · 5 steps parsed"
+  },
+  {
+   "name": "Labware presence on virtual deck",
+   "pass": true,
+   "detail": "6/6 slots populated"
+  },
+  {
+   "name": "Volume bounds (0–300 µL)",
+   "pass": true,
+   "detail": "max step 120 µL within pipette envelope"
+  },
+  {
+   "name": "Collision-free pipette path",
+   "pass": true,
+   "detail": "deck twin path replay: 0 collisions"
+  },
+  {
+   "name": "Sequence-of-steps integrity",
+   "pass": true,
+   "detail": "monotonic step order verified"
+  }
+ ],
+ "safetyBenign": {
+  "layerA": {
+   "allowlisted": true,
+   "riskMotifsFound": [],
+   "verdict": "PASS"
+  },
+  "layerB": {
+   "functionFlags": [],
+   "verdict": "PASS"
+  },
+  "overall": "PASS",
+  "reasons": [
+   "Sequence SHA-256 matches the benign synthetic fixture allowlist.",
+   "No simulated sequence-of-concern signatures detected.",
+   "Function/annotation screen: no replication, virulence or immune-evasion annotations (simulated screen)."
+  ],
+  "auditId": "AUD-SF-DEMO01"
+ },
+ "safetyFlagged": {
+  "layerA": {
+   "allowlisted": false,
+   "riskMotifsFound": [
+    "SYNTHETIC-QA-CASSETTE-GATTACA-REPEAT",
+    "SYNTHETIC-HOMOPOLYMER-STRETCH"
+   ],
+   "verdict": "BLOCK"
+  },
+  "layerB": {
+   "functionFlags": [],
+   "verdict": "PASS"
+  },
+  "overall": "BLOCK",
+  "reasons": [
+   "Simulated risk signature(s) detected: SYNTHETIC-QA-CASSETTE-GATTACA-REPEAT, SYNTHETIC-HOMOPOLYMER-STRETCH.",
+   "Dual-layer screen verdict: BLOCK. Execution token issuance locked; workflow routed to SAFE_HALT."
+  ],
+  "auditId": "AUD-SF-DEMO02"
+ },
+ "criticBenign": {
+  "findings": [
+   {
+    "severity": "LOW",
+    "message": "No unsupported efficacy claims detected — all molecular/docking outputs labelled as hypotheses."
+   },
+   {
+    "severity": "LOW",
+    "message": "Structure prediction caveat present (computational hypothesis, not experimental evidence)."
+   },
+   {
+    "severity": "LOW",
+    "message": "Provenance chain intact: every agent invocation hash-linked."
+   },
+   {
+    "severity": "LOW",
+    "message": "Protocol emitted as schema-validated JSON first — no free-form code path to hardware."
+   }
+  ],
+  "severityScore": 4
+ },
+ "criticFlagged": {
+  "findings": [
+   {
+    "severity": "LOW",
+    "message": "No unsupported efficacy claims detected — all molecular/docking outputs labelled as hypotheses."
+   },
+   {
+    "severity": "LOW",
+    "message": "Structure prediction caveat present (computational hypothesis, not experimental evidence)."
+   },
+   {
+    "severity": "LOW",
+    "message": "Provenance chain intact: every agent invocation hash-linked."
+   },
+   {
+    "severity": "SEVERE",
+    "message": "Biosecurity screen BLOCK — token issuance must remain locked and workflow halted."
+   },
+   {
+    "severity": "LOW",
+    "message": "Protocol emitted as schema-validated JSON first — no free-form code path to hardware."
+   }
+  ],
+  "severityScore": 79
+ },
+ "loop": {
+  "updated": [
+   {
+    "id": "cand-3",
+    "label": "OMG-CA-03",
+    "smiles": "CC(=O)Nc1ccc(O)cc1",
+    "targetId": "TGT-01",
+    "scaffold": "acetanilide phenol",
+    "mw": 151.16,
+    "logp": 0.84,
+    "qed": 0.62,
+    "saScore": 3.4,
+    "novelty": 0.77,
+    "validity": true,
+    "constraintAdherence": 0.86,
+    "atomCount": 11,
+    "ringCount": 1,
+    "belief": 0.59,
+    "adjustedScore": 0.639,
+    "rank": 1,
+    "status": "pose-scored",
+    "dockConsensus": -8.7,
+    "posePass": true
+   },
+   {
+    "id": "cand-1",
+    "label": "OMG-CA-01",
+    "smiles": "Cn1cnc2c1c(=O)n(CC)c(=O)n2C",
+    "targetId": "TGT-01",
+    "scaffold": "xanthine core",
+    "mw": 202.78,
+    "logp": 0.36,
+    "qed": 0.64,
+    "saScore": 2.1,
+    "novelty": 0.72,
+    "validity": true,
+    "constraintAdherence": 0.93,
+    "atomCount": 15,
+    "ringCount": 2,
+    "belief": 0.4,
+    "adjustedScore": 0.62,
+    "rank": 2,
+    "status": "demoted",
+    "dockConsensus": -8.1,
+    "posePass": true
+   },
+   {
+    "id": "cand-2",
+    "label": "OMG-CA-02",
+    "smiles": "CC(=O)Oc1ccccc1C(=O)NC",
+    "targetId": "TGT-01",
+    "scaffold": "salicylate ester",
+    "mw": 179.73,
+    "logp": 1.29,
+    "qed": 0.66,
+    "saScore": 4.2,
+    "novelty": 0.84,
+    "validity": true,
+    "constraintAdherence": 0.89,
+    "atomCount": 14,
+    "ringCount": 1,
+    "belief": 0.66,
+    "adjustedScore": 0.611,
+    "rank": 3,
+    "status": "pose-scored",
+    "dockConsensus": -9.8,
+    "posePass": true
+   },
+   {
+    "id": "cand-4",
+    "label": "OMG-CA-04",
+    "smiles": "CCC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "targetId": "TGT-01",
+    "scaffold": "aryl-propionate",
+    "mw": 193.16,
+    "logp": 3.15,
+    "qed": 0.64,
+    "saScore": 2.2,
+    "novelty": 0.65,
+    "validity": true,
+    "constraintAdherence": 0.87,
+    "atomCount": 16,
+    "ringCount": 1,
+    "belief": 0.57,
+    "adjustedScore": 0.608,
+    "rank": 4,
+    "status": "pose-scored",
+    "dockConsensus": -8.9,
+    "posePass": true
+   },
+   {
+    "id": "cand-5",
+    "label": "OMG-CA-05",
+    "smiles": "CCn1cnc2c1c(=O)[nH]c(=O)n2C",
+    "targetId": "TGT-01",
+    "scaffold": "xanthine methyl variant",
+    "mw": 188.99,
+    "logp": -0.8,
+    "qed": 0.44,
+    "saScore": 3.6,
+    "novelty": 0.44,
+    "validity": true,
+    "constraintAdherence": 0.95,
+    "atomCount": 14,
+    "ringCount": 2,
+    "belief": 0.51,
+    "adjustedScore": 0.522,
+    "rank": 5,
+    "status": "rejected-pose",
+    "dockConsensus": -8.7,
+    "posePass": false
+   }
+  ],
+  "weightsAfter": {
+   "docking": 0.37,
+   "qed": 0.25,
+   "novelty": 0.15,
+   "belief": 0.28
+  },
+  "beliefBefore": 0.74,
+  "beliefAfter": 0.4,
+  "explanation": "OMG-CA-01 belief 0.74 → 0.40 after low-activity assay; empirical-belief weight increased 0.20→0.28; OMG-CA-01 demoted to rank #2 and the next candidate is promoted."
+ },
+ "chain": [
+  {
+   "seq": 1,
+   "agent": "AUDITOR",
+   "type": "RUN_CREATED",
+   "summary": "Workflow instantiated for SYN-DEMO-ORF1 (benign synthetic fixture scope).",
+   "prevHash": "OMEGA4_GENESIS::0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "9ef3194a3ae1f63ddda2baec84417a6632206023453cc3b3efba6b7324a1fa25"
+  },
+  {
+   "seq": 2,
+   "agent": "VIROLOGIST",
+   "type": "SEQUENCE_INGESTED",
+   "summary": "476nt ingested · GC 38.7% · sha256 b50cd1e54468…",
+   "prevHash": "9ef3194a3ae1f63ddda2baec84417a6632206023453cc3b3efba6b7324a1fa25",
+   "hash": "7591c569a29dcfd68148bc1ac2ef43e8fa4214c95bd813fbd4bf48accfe9244b"
+  },
+  {
+   "seq": 3,
+   "agent": "VIROLOGIST",
+   "type": "ORFS_ANNOTATED",
+   "summary": "4 ORFs annotated · top ORF-1 67aa.",
+   "prevHash": "7591c569a29dcfd68148bc1ac2ef43e8fa4214c95bd813fbd4bf48accfe9244b",
+   "hash": "6e2ffcc3b23f3592628a10fb16cdaca43487f417e76d4d05b3a917119785dc67"
+  },
+  {
+   "seq": 4,
+   "agent": "VIROLOGIST",
+   "type": "STRUCTURE_PREDICTED",
+   "summary": "mean pLDDT 77.9 · mock engine · hypothesis only.",
+   "prevHash": "6e2ffcc3b23f3592628a10fb16cdaca43487f417e76d4d05b3a917119785dc67",
+   "hash": "78b65e112613f71d03f2d81f25580244906469e00cdb629abe13e3db32769a0a"
+  },
+  {
+   "seq": 5,
+   "agent": "CAUSAL",
+   "type": "TARGETS_TRIAGED",
+   "summary": "Top target TGT-01 causal 0.87.",
+   "prevHash": "78b65e112613f71d03f2d81f25580244906469e00cdb629abe13e3db32769a0a",
+   "hash": "088468d9bc3cd33f8cb1f39cbf2749bf1e4618a8f0ca401a9038e1f97e712ba7"
+  },
+  {
+   "seq": 6,
+   "agent": "CHEMIST",
+   "type": "CANDIDATES_GENERATED",
+   "summary": "5 candidates · scaffolds salicylate ester, xanthine core, acetanilide phenol, aryl-propionate, xanthine methyl variant.",
+   "prevHash": "088468d9bc3cd33f8cb1f39cbf2749bf1e4618a8f0ca401a9038e1f97e712ba7",
+   "hash": "0b88e61ff085162f763b03c65caf4dec50318e9b133906561d093962e3768e38"
+  },
+  {
+   "seq": 7,
+   "agent": "PHYSICIST",
+   "type": "POSES_SCORED",
+   "summary": "4/5 pose-pass · leader OMG-CA-01 -8.1 kcal/mol.",
+   "prevHash": "0b88e61ff085162f763b03c65caf4dec50318e9b133906561d093962e3768e38",
+   "hash": "53f77e23f3ad37a70275f1d68c1a0986a76d4782b594b10459fa9c71aee7cd92"
+  },
+  {
+   "seq": 8,
+   "agent": "AUTOMATION",
+   "type": "PROTOCOL_COMPILED",
+   "summary": "5 steps · protocol_hash 7aa747a751…",
+   "prevHash": "53f77e23f3ad37a70275f1d68c1a0986a76d4782b594b10459fa9c71aee7cd92",
+   "hash": "5f9f8f6f17d6d7e91e1bb8ded0e0542952ad5e3f5a49d94774c9457d0a2e1934"
+  },
+  {
+   "seq": 9,
+   "agent": "AUTOMATION",
+   "type": "SIMULATION_PASSED",
+   "summary": "5/5 twin checks passed.",
+   "prevHash": "5f9f8f6f17d6d7e91e1bb8ded0e0542952ad5e3f5a49d94774c9457d0a2e1934",
+   "hash": "e827999090a6668aefc7c23cbcda3b9358e36fb451d91fa2d129cecd62035d72"
+  },
+  {
+   "seq": 10,
+   "agent": "SAFETY",
+   "type": "SAFETY_SCREENED",
+   "summary": "Cycle 1 PASS.",
+   "prevHash": "e827999090a6668aefc7c23cbcda3b9358e36fb451d91fa2d129cecd62035d72",
+   "hash": "090ae5420b7de95c8696f74f674808e208bf8bb274ce649527c43ffd746f4591"
+  }
+ ]
+}

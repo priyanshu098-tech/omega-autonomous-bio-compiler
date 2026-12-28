@@ -28,6 +28,8 @@
 | **Supabase project** | `lsxbilkxixqfkgrskbqy` · region `ap-south-1` (Mumbai) · schema `omega_*` |
 | **GitHub repository** | [priyanshu098-tech/omega-autonomous-bio-compiler](https://github.com/priyanshu098-tech/omega-autonomous-bio-compiler) |
 
+| **Judge deck (GITAM 2026)** | **[OMEGA_4_GITAM_AI_CHALLENGE_2026.pptx](OMEGA_4_GITAM_AI_CHALLENGE_2026.pptx)** · 6 slides, 3-minute speaker notes · rebuild with [`deck/`](deck/README.md) |
+
 > **Why the `omega_` namespace?** This deployment lives inside an existing Supabase project
 > (free-tier accounts are limited to 2 active projects). Every Omega-4 table is namespaced
 > `omega_*` (19 tables), RLS-enabled, and fully isolated from the host project's own tables.
