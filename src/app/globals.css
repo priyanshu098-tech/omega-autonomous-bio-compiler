@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon: #00ff88;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: #010604;
+  color: #d7ffe9;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+::selection { background: rgba(0, 255, 136, 0.35); color: #eafff3; }
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: rgba(0, 255, 136, 0.05); }
+*::-webkit-scrollbar-thumb { background: rgba(0, 255, 136, 0.35); border-radius: 8px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(0, 255, 136, 0.6); }
+
+@layer components {
+  .glass {
+    @apply relative rounded-xl border border-[#00ff88]/25 bg-[#03150e]/70 backdrop-blur-xl;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.12), inset 0 0 40px rgba(0, 255, 136, 0.03);
+  }
+  .glass-danger {
+    @apply relative rounded-xl border border-[#ff2a55]/50 bg-[#1a050c]/70 backdrop-blur-xl;
+    box-shadow: 0 0 35px rgba(255, 42, 85, 0.25);
+  }
+  .hud-label {
+    @apply font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-[#00ff88]/100;
+  }
+  .text-glow { text-shadow: 0 0 12px rgba(0, 255, 136, 0.65), 0 0 32px rgba(0, 255, 136, 0.25); }
+  .text-glow-rose { text-shadow: 0 0 12px rgba(255, 42, 85, 0.7); }
+}
+
+/* HUD corner brackets */
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 22px; height: 22px;
+  border-color: rgba(0, 255, 136, 0.75);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 5;
+}
+.hud-corners::before { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.hud-corners::after { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+/* Scanline overlay */
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 136, 0.025) 0px,
+    rgba(0, 255, 136, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Perspective grid floor */
+.grid-floor {
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.22) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 72%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 72%, transparent);
+}
+
+/* Vertical matrix rain columns (CSS only) */
+.matrix-col {
+  background: linear-gradient(to bottom, transparent, rgba(0, 255, 136, 0.5), transparent);
+  width: 2px;
+  animation: matrixfall linear infinite;
+}
+@keyframes matrixfall {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker 30s linear infinite; }
+
+/* Conic radar sweep */
+.radar-sweep {
+  background: conic-gradient(from 0deg, rgba(0, 255, 136, 0.65), rgba(0, 255, 136, 0.12) 70deg, transparent 120deg);
+  animation: radar 2.8s linear infinite;
+}
+@keyframes radar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+progress.mini { -webkit-appearance: none; appearance: none; height: 6px; }
+progress.mini::-webkit-progress-bar { background: rgba(0, 255, 136, 0.12); border-radius: 99px; }
+progress.mini::-webkit-progress-value { background: linear-gradient(90deg, #00e676, #00ff88); border-radius: 99px; box-shadow: 0 0 10px rgba(0,255,136,.6); }
