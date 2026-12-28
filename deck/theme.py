@@ -292,7 +292,9 @@ class PptxCanvas(Canvas):
         box_w = width if width else SLIDE_W - x
         tb = self.slide.shapes.add_textbox(Inches(x), Inches(y - 0.012), Inches(box_w), Inches(size / 72.0 * 1.45))
         tf = tb.text_frame
-        tf.word_wrap = False
+        # left-aligned runs may overflow to the right; centred/right-aligned runs must
+        # respect the box width, so keep real wrapping enabled for them.
+        tf.word_wrap = align != "l"
         tf.margin_left = 0
         tf.margin_right = 0
         tf.margin_top = 0
