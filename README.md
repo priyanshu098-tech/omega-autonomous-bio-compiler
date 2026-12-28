@@ -24,7 +24,7 @@
 
 | Surface | URL |
 |---|---|
-| **Vercel Command Center (production)** | _URL published at deployment — see repository releases / Vercel dashboard_ |
+| **Vercel Command Center (production)** | **[omega-autonomous-bio-compiler.vercel.app](https://omega-autonomous-bio-compiler.vercel.app)** |
 | **Supabase project** | `lsxbilkxixqfkgrskbqy` · region `ap-south-1` (Mumbai) · schema `omega_*` |
 | **GitHub repository** | [priyanshu098-tech/omega-autonomous-bio-compiler](https://github.com/priyanshu098-tech/omega-autonomous-bio-compiler) |
 

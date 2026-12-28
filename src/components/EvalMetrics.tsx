@@ -13,7 +13,7 @@ function CountUp({ value, decimals = 0, suffix = "" }: { value: number; decimals
     const dur = 1300;
     let raf = 0;
     const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
+      const p = Math.min(1, Math.max(0, (t - t0) / dur));
       const eased = 1 - Math.pow(1 - p, 3);
       setN(value * eased);
       if (p < 1) raf = requestAnimationFrame(step);
